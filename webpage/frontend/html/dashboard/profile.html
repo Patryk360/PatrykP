@@ -6,7 +6,7 @@
         <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
         <link href="/css/main.css" rel="stylesheet">
         <link rel="icon" type="image/x-icon" href="/images/logo.png">
-        <title>Profil - <%- data.username %></title>
+        <title>Profil - <%= data.username %></title>
     </head>
     <body>
         <%- include('../partials/navbar.html', { token }); %>
@@ -20,9 +20,9 @@
                         <div class="card-header bg-dark text-white text-center py-5">
                             <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" 
                                 style="width: 70px; height: 70px; background-color: #f8f9fa; color: #212529; font-size: 28px; font-weight: bold; border: 2px solid #dee2e6;">
-                                <%- data.username.charAt(0).toUpperCase() %>
+                                <%= data.username.charAt(0).toUpperCase() %>
                             </div>
-                            <h2 class="h4 mb-0 fw-bold"><%- data.username %></h2>
+                            <h2 class="h4 mb-0 fw-bold"><%= data.username %></h2>
                             <small class="text-muted text-uppercase">Profil użytkownika</small>
                         </div>
                         
@@ -31,14 +31,14 @@
                                 <label class="text-muted small fw-bold text-uppercase italic">Identyfikator</label>
                                 <div class="d-flex align-items-center">
                                     <span class="badge bg-light text-dark border p-2 font-monospace w-100 text-start">
-                                        <%- data.id %>
+                                        <%= data.id %>
                                     </span>
                                 </div>
                             </div>
                             
                             <div class="mb-4">
                                 <label class="text-muted small fw-bold text-uppercase">Adres E-mail</label>
-                                <p class="fs-5 mb-0 text-dark fw-semibold"><%- data.email %></p>
+                                <p class="fs-5 mb-0 text-dark fw-semibold"><%= data.email %></p>
                             </div>
                             
                             <hr class="my-4">

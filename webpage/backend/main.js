@@ -4,25 +4,33 @@ const express = require("express");
 const http = require("http");
 const app = express();
 app.use(require("cookie-parser")());
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+app.set("trust proxy", 1);
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ limit: '1mb', extended: true }));
 app.use(require("helmet")({
-    contentSecurityPolicy: false,
-    crossOriginEmbedderPolicy: false,
-    crossOriginOpenerPolicy: false,
-    crossOriginResourcePolicy: false,
-    dnsPrefetchControl: false,
-    expectCt: false,
-    frameguard: false,
-    hidePoweredBy: false,
-    hsts: false,
-    ieNoOpen: false,
-    noSniff: false,
-    originAgentCluster: false,
-    permittedCrossDomainPolicies: false,
-    referrerPolicy: false,
-    xssFilter: false
+    // Wyjątki CSP tylko dla tego, czego strona faktycznie używa:
+    // Google Fonts, bootstrap-icons z jsdelivr, widget Chatbase i atrybuty style=.
+    // 'unsafe-inline' dla skryptów jest potrzebne przez inline loader Chatbase
+    // w stopce; docelowo warto przenieść go do pliku i usunąć ten wyjątek.
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "https://www.chatbase.co"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net"],
+            fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"],
+            imgSrc: ["'self'", "data:", "https:"],
+            connectSrc: ["'self'", "https://www.chatbase.co", "wss://www.chatbase.co"],
+            frameSrc: ["https://www.chatbase.co"],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'self'"]
+        }
+    },
+    // Chatbase ładuje się w iframe z innej domeny
+    crossOriginEmbedderPolicy: false
 }));
+app.use(require("./security.js").originCheck);
 app.use(require("compression")());
 const server = http.createServer(app);
 
@@ -76,12 +84,15 @@ module.exports = (conn, r) => {
         });
     });
 
-    app.use((error, req, res) => {
+    // Handler błędów Express musi mieć 4 argumenty, inaczej nie zadziała
+    app.use((error, req, res, next) => {
+        console.error(error);
         res.status(500).render("html/httpStatus/500.html", {
             err: {
                 url: req.url,
-                code: error
-            }
+                code: "Błąd serwera"
+            },
+            token: req.cookies.token
         });
     });
 
