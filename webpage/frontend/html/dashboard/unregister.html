@@ -18,6 +18,10 @@
                         <div class="card-body">
                             <h2 class="card-title text-center mb-4">Usuwanie konta</h2>
                             <form action="/unregister/submit" method="POST">
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Potwierdź hasłem</label>
+                                    <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                                </div>
                                 <button type="submit" class="btn btn-danger w-100">Wyrejestruj się</button>
                             </form>
                         </div>

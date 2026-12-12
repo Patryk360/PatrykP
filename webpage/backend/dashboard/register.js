@@ -4,6 +4,7 @@ const { domain } = require("../../../configs/dashboardConfig.js");
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
 const { Router } = require("express");
+const { getCurrentUser, rateLimit } = require("../security.js");
 
 const app = Router();
 
@@ -23,10 +24,13 @@ module.exports = (conn, r) => {
         });
     });
 
-    app.post("/register/submit", async (req, res) => {
-        const { username, email, password, confirmPassword } = req.body;
+    app.post("/register/submit", rateLimit({ windowMs: 60 * 60 * 1000, max: 5 }), async (req, res) => {
+        const { username, email, password, confirmPassword } = req.body || {};
 
-        if (password !== confirmPassword || password.length < 8) {
+        const validUsername = typeof username === "string" && /^[A-Za-z0-9_.-]{3,32}$/.test(username);
+        const validEmail = typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const validPassword = typeof password === "string" && password.length >= 8 && password.length <= 128;
+        if (!validUsername || !validEmail || !validPassword || password !== confirmPassword) {
             return res.redirect("/register?r=error");
         }
 
@@ -85,11 +89,16 @@ module.exports = (conn, r) => {
     });
 
     app.post("/unregister/submit", async (req, res) => {
-        if (!req.cookies.token) {
+        const user = await getCurrentUser(req, conn, r);
+        if (!user) {
             return res.redirect("/login");
         }
+        const { password } = req.body || {};
+        if (typeof password !== "string" || !(await bcrypt.compare(password, user.password))) {
+            return res.redirect("/unregister?ur=error");
+        }
 
-        await r.table("Users").getAll(req.cookies.token, { index: "token" }).delete().run(conn);
+        await r.table("Users").get(user.id).delete().run(conn);
 
         res.clearCookie("token");
         res.redirect("/?ur=success");

@@ -1,3 +1,4 @@
+require("dotenv").config({ quiet: true });
 module.exports = {
-    domain: "http://localhost:8080",
+    domain: process.env.DOMAIN || "http://localhost:8080",
 }
