@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="PM Schedule — testowa aplikacja Android dla studentów Politechniki Morskiej w Szczecinie: plan zajęć, dojazd pociągiem i tramwajem, pogoda i powiadomienia o podróży. Pobierz APK.">
+        <meta property="og:title" content="PM Schedule — aplikacja dla studentów Politechniki Morskiej">
+        <meta property="og:description" content="Plan zajęć, dojazd, pogoda i powiadomienia o aktywnej podróży w jednej aplikacji na Androida. Wersja testowa do pobrania jako APK.">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="/images/logo.png">
+        <meta property="og:locale" content="pl_PL">
+        <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <link href="/css/main.css" rel="stylesheet">
+        <link rel="icon" type="image/x-icon" href="/images/logo.png">
+        <title>PM Schedule — aplikacja dla studentów Politechniki Morskiej</title>
+    </head>
+    <body>
+        <%- include('../partials/navbar.html', { token }); %>
+        <div class="info">
+            <div class="container text-center">
+                <h1 class="motto pt-5 pb-2">PM Schedule</h1>
+                <p class="lead pb-3">Aplikacja na Androida dla studentów Politechniki Morskiej w Szczecinie. Plan zajęć, dojazd na uczelnię i pogoda w jednym miejscu — bez przeklikiwania się przez kilka stron przed wyjściem z domu.</p>
+                <p class="pb-2">
+                    <span class="badge text-bg-light">Kotlin</span>
+                    <span class="badge text-bg-light">Jetpack Compose</span>
+                    <span class="badge text-bg-light">Android</span>
+                </p>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 pb-5">
+                    <a href="https://api.patrykp.com.pl/api/v1/app/apk" class="btn btn-info btn-lg">Pobierz aplikację (APK)</a>
+                    <span id="pmScheduleVersion" aria-live="polite">Sprawdzam wersję…</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-5">
+            <h2 class="text-center pb-3">Co potrafi aplikacja</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Plan zajęć</h3>
+                            <p class="card-text">Aktualny plan zajęć Twojej grupy, z możliwością udostępnienia planu dnia innym.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Dojazd na uczelnię</h3>
+                            <p class="card-text">Połączenia pociąg + tramwaj, powiadomienia o aktywnej podróży i opóźnieniach oraz statystyki dojazdów.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Pogoda i przypomnienia</h3>
+                            <p class="card-text">Pogoda na dzień zajęć i przypomnienie o bilecie miesięcznym, zanim wygaśnie.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Aktualizacje z aplikacji</h3>
+                            <p class="card-text">Nowa wersja pobiera się i instaluje z poziomu aplikacji, bez szukania pliku po czatach.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Zgłoszenia błędów</h3>
+                            <p class="card-text">Coś nie działa? Błąd zgłosisz bezpośrednio z aplikacji, a ja dostaję go od razu do poprawki.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Wersja testowa</h3>
+                            <p class="card-text">Aplikacja jest w fazie testów i krąży między znajomymi ze studiów. Feedback mile widziany.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-light mt-5" role="note">
+                <h2 class="h5">Instalacja</h2>
+                <p class="mb-0">PM Schedule nie ma w Sklepie Play, więc instalujesz plik APK pobrany z tej strony. Android i Play Protect mogą przy instalacji pokazać ostrzeżenie, że aplikacja pochodzi spoza sklepu — to normalne przy aplikacjach testowych. Pobieraj plik tylko z tej strony.</p>
+            </div>
+        </div>
+
+        <%- include('../partials/footer.html', { }); %>
+
+        <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="/jquery/jquery-3.6.0.min.js"></script>
+        <script src="/js/pm-schedule.js"></script>
+    </body>
+</html>
