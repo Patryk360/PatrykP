@@ -53,6 +53,7 @@ module.exports = (conn, r) => {
 
     app.use("/", require("./learn/words.js")());
     app.use("/", require("./portfolio/cv.js")());
+    app.use("/", require("./portfolio/pmSchedule.js")());
     app.use("/", require("./fun/snake.js")());
     app.use("/", require("./fun/kaligula.js")());
 

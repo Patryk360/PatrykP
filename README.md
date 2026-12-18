@@ -4,7 +4,8 @@ Portfolio Patryka Pogonowskiego, studenta Automatyki i Robotyki na Politechnice 
 
 ## Funkcje
 
-- Strona główna z wybranymi projektami: bot Discord Edward, gra The Dark Side (Unity), przeglądarkowy prequel The Dark Side Adventure, stacja pogodowa LoRa i samo portfolio
+- Strona główna z wybranymi projektami: aplikacja PM Schedule, bot Discord Edward, gra The Dark Side (Unity), przeglądarkowy prequel The Dark Side Adventure, stacja pogodowa LoRa i samo portfolio
+- Strona aplikacji PM Schedule pod adresem `/pm-schedule` z pobieraniem APK i wersją wczytywaną dynamicznie z API aplikacji
 - CV pod adresem `/cv`
 - Blog z kontami użytkowników, weryfikacją e-mail i uploadem obrazów
 - Narzędzia i mini-gry (m.in. Snake, nauka słówek)
