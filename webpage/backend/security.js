@@ -48,17 +48,25 @@ const rateLimit = ({ windowMs, max }) => {
 
 // Ochrona CSRF: żądania zmieniające stan z obcego Origin/Referera są odrzucane.
 // Razem z ciasteczkiem sameSite=lax chroni formularze i fetch() z własnej strony.
+const normalizeHost = (value) => {
+    if (!value || typeof value !== "string") return null;
+    const candidate = value.includes("://") ? value : "http://" + value;
+    try { return new URL(candidate).hostname.toLowerCase(); } catch (e) { return null; }
+};
+
 const originCheck = (req, res, next) => {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
     const fetchSite = req.get("sec-fetch-site");
-    if (fetchSite && !["same-origin", "same-site", "none"].includes(fetchSite)) {
+    if (fetchSite === "same-origin") return next();
+    if (fetchSite && !["same-site", "none"].includes(fetchSite)) {
         return res.status(403).send("Forbidden");
     }
     const origin = req.get("origin") || req.get("referer");
     if (origin) {
-        let originHost = null;
-        try { originHost = new URL(origin).host; } catch (e) { /* nieprawidłowy nagłówek */ }
-        if (!originHost || originHost !== req.get("host")) {
+        const originHost = normalizeHost(origin);
+        const requestHost = normalizeHost(req.get("host"));
+        const domainHost = process.env.DOMAIN ? normalizeHost(process.env.DOMAIN) : null;
+        if (!originHost || (originHost !== requestHost && originHost !== domainHost)) {
             return res.status(403).send("Forbidden");
         }
     }
