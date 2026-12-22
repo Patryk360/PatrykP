@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="PM Schedule — testowa aplikacja Android dla studentów Politechniki Morskiej w Szczecinie: plan zajęć, dojazd pociągiem i tramwajem, pogoda i powiadomienia o podróży. Pobierz APK.">
-        <meta property="og:title" content="PM Schedule — aplikacja dla studentów Politechniki Morskiej">
-        <meta property="og:description" content="Plan zajęć, dojazd, pogoda i powiadomienia o aktywnej podróży w jednej aplikacji na Androida. Wersja testowa do pobrania jako APK.">
+        <meta name="description" content="PM Dojazd — testowa aplikacja Android dla studentów Politechniki Morskiej w Szczecinie: plan zajęć, dojazd pociągiem, tramwajem i autobusem, pogoda, planowanie podróży i bilety PDF. Pobierz APK.">
+        <meta property="og:title" content="PM Dojazd — aplikacja dla studentów Politechniki Morskiej">
+        <meta property="og:description" content="Plan zajęć, dojazd, pogoda, planowanie podróży i bilety PDF w jednej aplikacji na Androida. Wersja testowa do pobrania jako APK.">
         <meta property="og:type" content="website">
         <meta property="og:image" content="/images/logo.png">
         <meta property="og:locale" content="pl_PL">
@@ -15,14 +15,14 @@
         <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
         <link href="/css/main.css" rel="stylesheet">
         <link rel="icon" type="image/x-icon" href="/images/logo.png">
-        <title>PM Schedule — aplikacja dla studentów Politechniki Morskiej</title>
+        <title>PM Dojazd — aplikacja dla studentów Politechniki Morskiej</title>
     </head>
     <body>
         <%- include('../partials/navbar.html', { token }); %>
         <div class="info">
             <div class="container text-center">
-                <h1 class="motto pt-5 pb-2">PM Schedule</h1>
-                <p class="lead pb-3">Aplikacja na Androida dla studentów Politechniki Morskiej w Szczecinie. Plan zajęć, dojazd na uczelnię i pogoda w jednym miejscu — bez przeklikiwania się przez kilka stron przed wyjściem z domu.</p>
+                <h1 class="motto pt-5 pb-2">PM Dojazd</h1>
+                <p class="lead pb-3">Aplikacja na Androida dla studentów Politechniki Morskiej w Szczecinie. Plan zajęć, dojazd na uczelnię, pogoda i bilety w jednym miejscu — bez przeklikiwania się przez kilka stron przed wyjściem z domu.</p>
                 <p class="pb-2">
                     <span class="badge text-bg-light">Kotlin</span>
                     <span class="badge text-bg-light">Jetpack Compose</span>
@@ -50,7 +50,23 @@
                     <div class="card h-100">
                         <div class="card-body">
                             <h3 class="card-title h5">Dojazd na uczelnię</h3>
-                            <p class="card-text">Połączenia pociąg + tramwaj, powiadomienia o aktywnej podróży i opóźnieniach oraz statystyki dojazdów.</p>
+                            <p class="card-text">Połączenia pociąg + tramwaj i autobus, powiadomienia o aktywnej podróży i opóźnieniach oraz statystyki dojazdów.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Planowanie podróży</h3>
+                            <p class="card-text">Podróże zaplanujesz do 7 dni do przodu i ułożysz je w kolejkę, a aplikacja przypomni o wyjeździe.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Moje bilety</h3>
+                            <p class="card-text">Bilety PDF trzymasz lokalnie w telefonie i otwierasz w systemowej przeglądarce PDF — zawsze pod ręką przy kontroli.</p>
                         </div>
                     </div>
                 </div>
@@ -90,7 +106,7 @@
 
             <div class="alert alert-light mt-5" role="note">
                 <h2 class="h5">Instalacja</h2>
-                <p class="mb-0">PM Schedule nie ma w Sklepie Play, więc instalujesz plik APK pobrany z tej strony. Android i Play Protect mogą przy instalacji pokazać ostrzeżenie, że aplikacja pochodzi spoza sklepu — to normalne przy aplikacjach testowych. Pobieraj plik tylko z tej strony.</p>
+                <p class="mb-0">PM Dojazd nie ma w Sklepie Play, więc instalujesz plik APK pobrany z tej strony. Android i Play Protect mogą przy instalacji pokazać ostrzeżenie, że aplikacja pochodzi spoza sklepu — to normalne przy aplikacjach testowych. Pobieraj plik tylko z tej strony.</p>
             </div>
         </div>
 
