@@ -12,7 +12,7 @@ const fetchVersion = async () => {
         signal: AbortSignal.timeout(3000)
     });
     if (!response.ok) {
-        throw new Error("PM Schedule API responded with " + response.status);
+        throw new Error("PM Dojazd API responded with " + response.status);
     }
     const data = await response.json();
     return {
@@ -24,6 +24,10 @@ const fetchVersion = async () => {
 
 module.exports = () => {
     app.get("/pm-schedule", (req, res) => {
+        res.redirect(301, "/pm-dojazd");
+    });
+
+    app.get("/pm-dojazd", (req, res) => {
         res.render("html/portfolio/pm-schedule.html", { token: req.cookies.token });
     });
 
