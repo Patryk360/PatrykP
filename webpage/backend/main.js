@@ -45,15 +45,12 @@ module.exports = (conn, r) => {
     app.get("/voyagerzero", (req, res) => {
         res.render("html/voyagerzero.html", { token: req.cookies.token });
     });
-    app.get("/offers", (req, res) => {
-        res.render("html/offers.html", { token: req.cookies.token });
-    });
-
     app.use("/", require("./blog/blog.js")(conn, r));
 
     app.use("/", require("./learn/words.js")());
     app.use("/", require("./portfolio/cv.js")());
     app.use("/", require("./portfolio/pmSchedule.js")());
+    app.use("/", require("./portfolio/offers.js")(conn, r));
     app.use("/", require("./fun/snake.js")());
     app.use("/", require("./fun/kaligula.js")());
 

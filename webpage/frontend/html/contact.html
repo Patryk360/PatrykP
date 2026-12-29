@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Formularz zapytania o usługę: druk 3D, programowanie, systemy embedded i nagrywanie dronem.">
+        <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/main.css" rel="stylesheet">
+        <link rel="icon" type="image/x-icon" href="/images/logo.png">
+        <title>Zamów usługę</title>
+    </head>
+    <body>
+        <%- include('partials/navbar.html', { token }); %>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#000000" fill-opacity="1" d="M0,32L48,58.7C96,85,192,139,288,138.7C384,139,480,85,576,80C672,75,768,117,864,112C960,107,1056,53,1152,53.3C1248,53,1344,107,1392,133.3L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>
+
+        <div class="container my-5">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="pacifico mb-4">Zapytanie o usługę</h3>
+
+                    <% if (sent) { %>
+                        <div class="alert alert-success" role="alert">Zgłoszenie zostało przyjęte. Odezwę się na podany adres e-mail.</div>
+                    <% } %>
+                    <% if (error) { %>
+                        <div class="alert alert-danger" role="alert">Sprawdź formularz: wszystkie pola są wymagane, a opis musi mieć co najmniej 10 znaków.</div>
+                    <% } %>
+
+                    <form method="post" action="/contact/submit">
+                        <div class="mb-3">
+                            <label for="service" class="form-label fw-bold">Usługa:</label>
+                            <select class="form-select form-select-lg" id="service" name="service" required>
+                                <option value="" disabled <%= service === "" ? "selected" : "" %>>Wybierz usługę...</option>
+                                <% Object.keys(services).forEach((key) => { %>
+                                    <option value="<%= key %>" <%= service === key ? "selected" : "" %>><%= services[key] %></option>
+                                <% }); %>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-bold">Imię lub nick:</label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name" maxlength="64" placeholder="Jak mam się do Ciebie zwracać?" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">Adres e-mail:</label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" maxlength="254" placeholder="twoj@email.pl" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label fw-bold">Opis zlecenia:</label>
+                            <textarea class="form-control" id="message" name="message" rows="6" minlength="10" maxlength="2000" placeholder="Opisz, czego potrzebujesz..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark btn-lg w-100 shadow-sm mt-3">Wyślij zgłoszenie</button>
+                    </form>
+                    <p class="small text-muted mt-3 mb-0"><a href="/offers">Wróć do listy usług</a></p>
+                </div>
+            </div>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#000000" fill-opacity="1" d="M0,32L48,58.7C96,85,192,139,288,138.7C384,139,480,85,576,80C672,75,768,117,864,112C960,107,1056,53,1152,53.3C1248,53,1344,107,1392,133.3L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>
+        <%- include('partials/footer.html', { }); %>
+
+        <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="/jquery/jquery-3.6.0.min.js"></script>
+    </body>
+</html>

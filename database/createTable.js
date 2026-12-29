@@ -10,7 +10,8 @@ module.exports.setup = async (conn, r) => {
     },
         { name: "Data", primaryKey: "id", index: [
             { name: "blogId", multi: false }
-        ] }
+        ] },
+        { name: "Offers", primaryKey: "id" }
     ];
     if (tableList.length < tableArray.length) console.log("Creating a table in the database...");
     for (const table of tableArray) {
