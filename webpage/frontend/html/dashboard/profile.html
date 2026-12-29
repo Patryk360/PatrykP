@@ -54,6 +54,11 @@
                             <hr class="my-4">
                             
                             <div class="d-grid gap-3">
+                                <% if (data.isAdmin) { %>
+                                <a href="/admin/offers" class="btn btn-warning btn-lg shadow-sm">
+                                    Zgłoszenia z ofert
+                                </a>
+                                <% } %>
                                 <a href="/profile/edit" class="btn btn-dark btn-lg shadow-sm">
                                     Edytuj profil
                                 </a>
