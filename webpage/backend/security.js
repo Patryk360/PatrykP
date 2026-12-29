@@ -27,6 +27,14 @@ const getCurrentUser = async (req, conn, r) => {
     return user;
 };
 
+const requireAdmin = (conn, r) => async (req, res, next) => {
+    const user = await getCurrentUser(req, conn, r);
+    if (!user) return res.redirect("/login");
+    if (user.isAdmin !== true) return res.status(403).send("Forbidden");
+    req.currentUser = user;
+    next();
+};
+
 // Prosty rate limit w pamięci procesu (per IP i ścieżka).
 const rateLimit = ({ windowMs, max }) => {
     const hits = new Map();
@@ -109,6 +117,7 @@ module.exports = {
     SESSION_MS,
     sessionCookieOptions,
     getCurrentUser,
+    requireAdmin,
     rateLimit,
     originCheck,
     sanitizeBlogContent,

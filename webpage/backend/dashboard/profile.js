@@ -6,8 +6,8 @@ module.exports = (conn, r) => {
     app.get("/profile", async (req, res) => {
         const user = await getCurrentUser(req, conn, r);
         if (!user) return res.redirect("/login");
-        const { id, username, email, bio } = user;
-        res.render("html/dashboard/profile.html", { token: req.cookies.token, saved: req.query.saved === "1", data: { id, username, email, bio: bio || "" } });
+        const { id, username, email, bio, isAdmin } = user;
+        res.render("html/dashboard/profile.html", { token: req.cookies.token, saved: req.query.saved === "1", data: { id, username, email, bio: bio || "", isAdmin: isAdmin === true } });
     });
     app.get("/profile/edit", async (req, res) => {
         const user = await getCurrentUser(req, conn, r);
