@@ -142,3 +142,14 @@ a:hover {
 .ck-editor__editable {
     min-height: 320px;
 }
+
+.gallery-carousel .carousel-item img {
+    height: 420px;
+    object-fit: cover;
+}
+
+@media (max-width: 575.98px) {
+    .gallery-carousel .carousel-item img {
+        height: 260px;
+    }
+}
