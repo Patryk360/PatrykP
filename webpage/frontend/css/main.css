@@ -117,15 +117,24 @@ a:hover {
     padding: 20px 0;
     text-align: center;
 }
-.btn-brand {
-    background: #ef7f1a;
+.btn.btn-brand {
+    --bs-btn-bg: #ef7f1a;
+    --bs-btn-border-color: #ef7f1a;
+    --bs-btn-color: #000000;
+    --bs-btn-hover-bg: #d96f0e;
+    --bs-btn-hover-border-color: #d96f0e;
+    --bs-btn-hover-color: #000000;
+    --bs-btn-active-bg: #d96f0e;
+    --bs-btn-active-border-color: #d96f0e;
+    --bs-btn-active-color: #000000;
+    background-color: #ef7f1a;
     border-color: #ef7f1a;
     color: #000000;
     font-weight: bold;
 }
 
-.btn-brand:hover {
-    background: #d96f0e;
+.btn.btn-brand:hover {
+    background-color: #d96f0e;
     border-color: #d96f0e;
     color: #000000;
 }
