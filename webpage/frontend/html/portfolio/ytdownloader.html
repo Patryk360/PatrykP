@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="YouTube Downloader — narzędzie webowe do pobierania filmów i muzyki z YouTube: wideo MP4 z wyborem jakości, muzyka MP3 i wyszukiwarka filmów po nazwie.">
+        <meta property="og:title" content="YouTube Downloader — pobieranie wideo i muzyki">
+        <meta property="og:description" content="Pobieraj filmy jako MP4 z wyborem jakości albo samą muzykę jako MP3. Wyszukiwarka filmów po nazwie.">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="/images/logo.png">
+        <meta property="og:locale" content="pl_PL">
+        <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <link href="/css/main.css" rel="stylesheet">
+        <link rel="icon" type="image/x-icon" href="/images/logo.png">
+        <title>YouTube Downloader — pobieranie wideo i muzyki</title>
+    </head>
+    <body>
+        <%- include('../partials/navbar.html', { token }); %>
+        <div class="info">
+            <div class="container text-center">
+                <h1 class="motto pt-5 pb-2">YouTube Downloader</h1>
+                <p class="lead pb-3">Narzędzie webowe do pobierania filmów i muzyki z YouTube. Wklejasz link albo wyszukujesz film po nazwie i pobierasz wideo albo samą ścieżkę dźwiękową.</p>
+                <p class="pb-2">
+                    <span class="badge text-bg-light">Node.js</span>
+                    <span class="badge text-bg-light">yt-dlp</span>
+                    <span class="badge text-bg-light">Express</span>
+                </p>
+                <div class="pb-5">
+                    <a href="https://ytdownloader.patrykp.com.pl/" class="btn btn-info btn-lg">Otwórz YouTube Downloader</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-5">
+            <h2 class="text-center pb-3">Co potrafi narzędzie</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Wideo MP4</h3>
+                            <p class="card-text">Pobieranie filmów jako MP4 z wyborem jakości, dopasowanej do potrzeb i miejsca na dysku.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Muzyka MP3</h3>
+                            <p class="card-text">Sama ścieżka dźwiękowa zapisywana jako MP3 — na słuchawki i do słuchania offline.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Wyszukiwarka po nazwie</h3>
+                            <p class="card-text">Nie musisz mieć linku — wpisz tytuł filmu, wybierz wynik z listy i pobierz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include('../partials/footer.html', { }); %>
+
+        <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="/jquery/jquery-3.6.0.min.js"></script>
+    </body>
+</html>

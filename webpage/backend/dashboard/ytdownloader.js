@@ -1,11 +1,10 @@
 "use strict";
-require("dotenv").config({ quiet: true });
 const { Router } = require("express");
 const app = Router();
 
 module.exports = (conn, r) => {
     app.get('/ytdownloader', async (req, res) => {
-        res.send('ytdownloader');
+        res.render("html/portfolio/ytdownloader.html", { token: req.cookies.token });
     });
     return app;
 }
