@@ -72,9 +72,33 @@ a:hover {
 
 #projekty .card-img-top {
     height: 160px;
-    object-fit: contain;
-    padding: 16px;
+    object-fit: cover;
     background: #ffffff;
+}
+
+#projekty .card-body {
+    gap: 0.5rem;
+}
+
+#projekty .card-body p {
+    margin-bottom: 0;
+}
+
+.project-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #ef7f1a;
+    background: #f8f9fa;
+}
+
+.social-icon {
+    padding-top: 1rem;
+    text-align: center;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: #000000;
 }
 
 @media (max-width: 575.98px) {
