@@ -71,7 +71,7 @@ module.exports = () => {
         const contents = sanitizeHistory(body.history);
         contents.push({ role: "user", parts: [{ text: message }] });
         try {
-            const reply = await askGemini(apiKey, process.env.GEMINI_MODEL || "gemini-2.5-flash", contents);
+            const reply = await askGemini(apiKey, process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", contents);
             return res.json({ reply });
         } catch (error) {
             console.error("Błąd czatu Gemini:", error.message);
