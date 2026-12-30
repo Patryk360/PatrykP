@@ -9,25 +9,24 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ limit: '1mb', extended: true }));
 app.use(require("helmet")({
     // Wyjątki CSP tylko dla tego, czego strona faktycznie używa:
-    // Google Fonts, bootstrap-icons z jsdelivr, widget Chatbase i atrybuty style=.
-    // 'unsafe-inline' dla skryptów jest potrzebne przez inline loader Chatbase
-    // w stopce; docelowo warto przenieść go do pliku i usunąć ten wyjątek.
+    // Google Fonts, bootstrap-icons z jsdelivr i atrybuty style=.
+    // 'unsafe-inline' dla skryptów zostaje przez atrybuty onclick
+    // w snake.html i makeBlog.html.
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "https://www.chatbase.co"],
+            scriptSrc: ["'self'", "'unsafe-inline'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net"],
             fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"],
             imgSrc: ["'self'", "data:", "https:"],
-            connectSrc: ["'self'", "https://www.chatbase.co", "wss://www.chatbase.co"],
-            frameSrc: ["https://www.chatbase.co"],
+            connectSrc: ["'self'"],
+            frameSrc: ["'self'"],
             objectSrc: ["'none'"],
             baseUri: ["'self'"],
             formAction: ["'self'"],
             frameAncestors: ["'self'"]
         }
     },
-    // Chatbase ładuje się w iframe z innej domeny
     crossOriginEmbedderPolicy: false
 }));
 app.use(require("./security.js").originCheck);
@@ -61,6 +60,7 @@ module.exports = (conn, r) => {
 
     app.use("/api", require("./api/stripe.js")(conn, r));
     app.use("/api", require("./api/ytdownloader.js")(conn, r));
+    app.use("/api", require("./api/chat.js")());
     app.use("/map", express.static(path.join(__dirname, "../../resources/sitemap")));
     app.use("/kaligula", express.static(path.join(__dirname, "../../resources/kaligula")));
     app.use("/wordsjson", express.static(path.join(__dirname, "../../resources/words")));
