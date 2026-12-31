@@ -116,6 +116,7 @@ a:hover {
     color: #ffffff;
     padding: 20px 0;
     text-align: center;
+    margin-top: -1px;
 }
 .btn.btn-brand {
     --bs-btn-bg: #ef7f1a;
